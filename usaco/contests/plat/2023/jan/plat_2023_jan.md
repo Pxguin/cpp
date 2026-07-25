@@ -1,5 +1,16 @@
 # USACO Plat 2023 Jan
 
+## 2. Mana Collection
+Since each pool will be collected from at most once, do floyd warshall, and all we care about is the sequence of pools $a_1,a_2,...a_k$ that we collect mana from.
+
+If the time to traverse from $a_1$ to $a_k$ is $t$, then the optimal solution for a query is to wait at $a_1$ for $s-t$ time, then travel the nodes in $t$ time.
+
+First, the $s\le{t}$ constraint is irrelevant since the loss when $s>t$ exceeds the gain ($a_2,...a_k$ is a strictly better path).
+
+We can do a bitmask dp $dp[mask][last]$ and use CHT to answer queries.
+
+It's $O(QlogQ+n^22^n)$.
+
 ## 3. Subtree Activation
 Call a satisfied node one whose subtree was exactly the set of activated ornaments at a previous point in time.
 
