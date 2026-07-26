@@ -1,5 +1,14 @@
 # USACO Plat 2023 Jan
 
+## 1. Tractor Paths
+The greedy strategy is to go to the furthest right tractor each time, so the shortest path from A to B can be modeled in $O(logN)$ time with binary lifting.
+
+Let's find the range of tractors $[l_d,r_d]$ such that any tractor here is on a shortest path from $a$ to $b$, and reachable after exactly $d$ transfers.
+
+Then the answer is the amount of special tractors in the union of all ranges. Since all ranges are disjoint, then prefix sums + binary lift work!
+
+$O((N+Q)logN)$.
+
 ## 2. Mana Collection
 Since each pool will be collected from at most once, do floyd warshall, and all we care about is the sequence of pools $a_1,a_2,...a_k$ that we collect mana from.
 
