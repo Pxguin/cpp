@@ -20,3 +20,10 @@ So our queries can be remapped to the following:
  - Remove road: Add the road between the given $X$ and $Y$, and if either node is active (and the other node's component isn't active) then make the other component active.
 
 We only activate inactive components, so we consider each node only one time. Thus, the runtime is $O(N+Q)$.
+
+## 3. Tests for Haybales
+Check out the case where all $j_i$ are unique, if so the answer is made by constructing $a_i=a_{j_i}-k-1$ (I mean it is also $1...n$ but don't worry about it)
+
+For non-unique $j_i$ let's construct a tree and dfs, each node's children are an interval of same $j_i$, so set the rightmost index $c_i$ to $a_i-k-1$, the difference between adjacent nodes $c_i$ and $c_i-1$ is the range of $c_i$'s subtree. DFS complexity is $O(N)$
+
+We need a $k$ larger than the range of any subtree, e.g. $n+1$
